@@ -1,0 +1,32 @@
+# Copy PRIMARY text selections to CLIPBOARD on Wayland.
+# Requires wl-clipboard and a compositor with data-control support.
+# Each new selection replaces the clipboard. Middle-click still pastes PRIMARY.
+#
+# Install from this repository:
+# mkdir -p ~/.config/systemd/user
+# cp primary-to-clipboard.service.gpd ~/.config/systemd/user/primary-to-clipboard.service
+# systemctl --user daemon-reload
+# systemctl --user enable --now primary-to-clipboard.service
+#
+# Select text in Kitty or a browser.
+# Paste with Ctrl+Shift+V in Kitty or Ctrl+V in a browser.
+# Applications must publish PRIMARY selections.
+#
+# Check status:
+# systemctl --user status primary-to-clipboard.service
+#
+# Disable:
+# systemctl --user disable --now primary-to-clipboard.service
+
+[Unit]
+Description=Copy primary text selections to the clipboard
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/wl-paste --primary --type text --watch /bin/sh -c 'if [ "$$CLIPBOARD_STATE" = data ]; then exec /usr/bin/wl-copy --type text/plain; fi'
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
