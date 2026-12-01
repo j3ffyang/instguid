@@ -1,6 +1,7 @@
 #clock,
 #cpu,
 #memory,
+#disk,
 #temperature,
 #pulseaudio,
 #network,
@@ -58,6 +59,7 @@
 #clock,
 #cpu,
 #memory,
+#disk,
 #temperature {
   margin-left: 6px;
   margin-right: 6px;

@@ -7,6 +7,7 @@
     "clock",
     "cpu",
     "memory",
+    "disk",
     "temperature"
   ],
 
@@ -31,5 +32,10 @@
   "clock": {
     "format": "{:%a %y-%m-%d %H:%M}",
     "tooltip-format": "{:%A, %B %d, %Y}"
+  },
+  "disk": {
+    "path": "/",
+    "format": "{percentage_used}%",
+    "interval": 60
   }
 }
