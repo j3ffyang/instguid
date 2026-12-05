@@ -2947,8 +2947,9 @@ archarcharcharcharcharcharcharcharcharcharcharcharcharcharch
 
 ## post-install general packages for hyprland
 
-## util / util
-	fastfetch firefox chromium base-devel git github-cli linux-headers \
+## util
+	# On demand: linux-headers for external modules built against the stock linux kernel
+	fastfetch firefox chromium base-devel git github-cli jq \
 	reflector bash-completion firewalld unzip rsync less qbittorrent \
 	thunar tumbler gvfs
 
@@ -2956,7 +2957,10 @@ archarcharcharcharcharcharcharcharcharcharcharcharcharcharch
 	veracrypt cryptsetup gnupg sshuttle
 
 ## dev
-	nvim meld python-pynvim python-lsp-server python-black python-isort ruff \
+	# Pulled in by python-lsp-server: python-black
+	# On demand: python-pynvim for Neovim plugins that require the Python provider
+	# On demand: meld for graphical directory comparisons and three-way merges
+	neovim uv python-lsp-server ruff \
 	jre-openjdk graphviz nodejs npm 
 
 ## android 
@@ -2966,13 +2970,12 @@ archarcharcharcharcharcharcharcharcharcharcharcharcharcharch
 	ttf-jetbrains-mono-nerd noto-fonts-cjk noto-fonts-emoji 
 
 ## theme
-	nwg-look adw-gtk-theme kvantum # optional
-	tumbler gvfs
+	nwg-look adw-gtk-theme kvantum
 
 ## multi media
-	vlc vlc-plugins-all obs-studio \
-	pavucontrol alsa-utils pipewire-alsa      # audio util
-	mesa-utils    # glxinfo
+	# On demand: alsa-utils for direct device tests with amixer and arecord
+	# On demand: mesa-utils for OpenGL renderer checks with glxinfo
+	mpv obs-studio pavucontrol pipewire-alsa
 
 ## graphic proc
 	gimp geeqie darktable imagemagick
@@ -2981,8 +2984,9 @@ archarcharcharcharcharcharcharcharcharcharcharcharcharcharch
 	fcitx5-im fcitx5-chinese-addons qt6ct
 
 ## hyprland de
+	# Already installed with hyprland: hyprcursor hyprutils hyprgraphics
 	xdg-desktop-portal xdg-desktop-portal-gtk ripgrep fd \
-	hyprlock hyprsunset hyprshot hypridle hyprcursor hyprutils hyprgraphics \
+	hyprlock hyprsunset hyprshot hypridle \
 	wf-recorder wl-clipboard grim slurp waybar wofi
 
 ## nvidia / gpu
