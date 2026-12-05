@@ -29,13 +29,14 @@
     "on-click": "wofi --show drun",
     "tooltip": false
   },
+  "disk": {
+    "paths": ["/"],
+    "format": "{percentage_used}%",
+    "interval": 60,
+    "tooltip-format": "{used} used out of {total} on {path} ({percentage_used}%)"
+  },
   "clock": {
     "format": "{:%a %y-%m-%d %H:%M}",
     "tooltip-format": "{:%A, %B %d, %Y}"
-  },
-  "disk": {
-    "path": "/",
-    "format": "{percentage_used}%",
-    "interval": 60
   }
 }
